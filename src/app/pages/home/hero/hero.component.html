@@ -1,0 +1,55 @@
+<section class="relative bg-hero-gradient text-white overflow-hidden">
+  <!-- Tech Grid Background -->
+  <div class="absolute inset-0 bg-tech-grid opacity-20"></div>
+  
+  <!-- Gradient Overlay -->
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-primary-900/40"></div>
+
+  <div class="relative container-custom section-lg pt-32 lg:pt-40">
+    <!-- Main Hero Content -->
+    <div class="max-w-5xl mx-auto text-center">
+      <div class="mb-6 animate-fade-in">
+        <span class="inline-block px-4 py-2 bg-accent-500/20 border border-accent-400/40 rounded-full text-sm font-semibold uppercase tracking-wide text-accent-300">
+          Enterprise Technology Solutions
+        </span>
+      </div>
+
+      <h1 class="text-display-2xl md:text-display-xl font-display mb-8 animate-slide-up">
+        Transform Your Enterprise with
+        <span class="block mt-2 text-accent-400">Intelligent Technology</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed animate-slide-up animate-delay-100">
+        AlgoTech Solutions delivers strategic technology consulting and implementation services that drive measurable business outcomes for Fortune 500 enterprises and high-growth companies.
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-6 justify-center mb-20 animate-slide-up animate-delay-200">
+        <a href="#contact" class="btn btn-primary text-lg px-10 py-5 shadow-2xl hover:shadow-accent-500/30">
+          Start Your Transformation
+        </a>
+        <a href="#services" class="btn btn-secondary bg-white/10 text-white border-white/30 hover:bg-white/20 hover:border-white text-lg px-10 py-5">
+          Explore Solutions
+        </a>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12 pt-12 border-t border-white/20 animate-fade-in animate-delay-300">
+        <div *ngFor="let stat of stats" class="text-center">
+          <div class="text-4xl lg:text-5xl font-display font-bold text-accent-400 mb-2">
+            {{ stat.value }}
+          </div>
+          <div class="text-sm lg:text-base text-white/70 uppercase tracking-wide">
+            {{ stat.label }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Wave Divider -->
+  <div class="absolute bottom-0 left-0 right-0">
+    <svg class="w-full h-12 lg:h-16 text-white" viewBox="0 0 1440 48" fill="none" preserveAspectRatio="none">
+      <path d="M0 48h1440V0C1440 0 1080 48 720 48S0 0 0 0v48z" fill="currentColor"/>
+    </svg>
+  </div>
+</section>

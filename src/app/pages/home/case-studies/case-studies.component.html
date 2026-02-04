@@ -1,0 +1,139 @@
+<section id="case-studies" class="section-lg bg-gradient-to-br from-neutral-50 to-white">
+  <div class="container-custom">
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16">
+      <span class="caption-text text-accent-600 mb-4 block">CLIENT SUCCESS STORIES</span>
+      <h2 class="text-display-md font-display text-primary-900 mb-6">
+        Proven Results That Drive Business Value
+      </h2>
+      <p class="text-xl text-neutral-600 leading-relaxed">
+        Explore how we've helped leading enterprises achieve measurable outcomes through strategic technology implementation and innovation.
+      </p>
+    </div>
+
+    <!-- Case Study Tabs -->
+    <div class="flex flex-wrap justify-center gap-4 mb-12">
+      <button
+        *ngFor="let study of caseStudies; let i = index"
+        (click)="selectStudy(i)"
+        [class]="selectedStudy === i 
+          ? 'px-6 py-3 bg-primary-700 text-white font-semibold rounded-md shadow-lg' 
+          : 'px-6 py-3 bg-white text-neutral-700 font-semibold rounded-md border border-neutral-200 hover:border-primary-300 hover:bg-primary-50 transition-all'">
+        {{ study.industry }}
+      </button>
+    </div>
+
+    <!-- Active Case Study -->
+    <app-card 
+      [variant]="'elevated'" 
+      [padding]="'lg'"
+      class="max-w-5xl mx-auto animate-fade-in">
+      
+      <div class="grid md:grid-cols-3 gap-10">
+        <!-- Main Content -->
+        <div class="md:col-span-2">
+          <div class="mb-6">
+            <div class="inline-block px-4 py-1 bg-accent-100 text-accent-700 text-sm font-semibold rounded-full mb-4">
+              {{ caseStudies[selectedStudy].industry }}
+            </div>
+            <h3 class="text-3xl font-display font-semibold text-primary-900 mb-2">
+              {{ caseStudies[selectedStudy].client }}
+            </h3>
+          </div>
+
+          <!-- Challenge -->
+          <div class="mb-6">
+            <h4 class="text-lg font-semibold text-primary-900 mb-3 flex items-center">
+              <svg class="w-5 h-5 text-accent-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              Challenge
+            </h4>
+            <p class="text-neutral-700 leading-relaxed">
+              {{ caseStudies[selectedStudy].challenge }}
+            </p>
+          </div>
+
+          <!-- Solution -->
+          <div class="mb-6">
+            <h4 class="text-lg font-semibold text-primary-900 mb-3 flex items-center">
+              <svg class="w-5 h-5 text-accent-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              Solution
+            </h4>
+            <p class="text-neutral-700 leading-relaxed">
+              {{ caseStudies[selectedStudy].solution }}
+            </p>
+          </div>
+
+          <!-- Outcomes -->
+          <div class="mb-6">
+            <h4 class="text-lg font-semibold text-primary-900 mb-3 flex items-center">
+              <svg class="w-5 h-5 text-accent-600 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+              </svg>
+              Key Outcomes
+            </h4>
+            <ul class="space-y-2">
+              <li 
+                *ngFor="let outcome of caseStudies[selectedStudy].outcomes"
+                class="flex items-start text-neutral-700">
+                <svg class="w-5 h-5 text-accent-500 mt-0.5 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                </svg>
+                {{ outcome }}
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tags -->
+          <div class="flex flex-wrap gap-2 mt-6">
+            <span 
+              *ngFor="let tag of caseStudies[selectedStudy].tags"
+              class="px-3 py-1 bg-primary-50 text-primary-700 text-xs font-medium rounded-full">
+              {{ tag }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Metrics Sidebar -->
+        <div class="md:col-span-1">
+          <div class="bg-gradient-to-br from-primary-900 to-primary-800 rounded-lg p-8 text-white">
+            <h4 class="text-lg font-semibold mb-6 pb-4 border-b border-white/20">
+              Impact Metrics
+            </h4>
+            <div class="space-y-6">
+              <div *ngFor="let metric of caseStudies[selectedStudy].metrics">
+                <div class="text-4xl font-display font-bold text-accent-400 mb-2">
+                  {{ metric.value }}
+                </div>
+                <div class="text-sm text-white/80 uppercase tracking-wide">
+                  {{ metric.label }}
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-white/20">
+              <a 
+                href="#contact" 
+                class="block text-center py-3 bg-white/10 hover:bg-white/20 rounded-md font-semibold text-sm transition-colors border border-white/20">
+                View Full Case Study
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </app-card>
+
+    <!-- Bottom CTA -->
+    <div class="text-center mt-16">
+      <p class="text-lg text-neutral-600 mb-6">
+        See how AlgoTech Solutions can deliver similar results for your organization.
+      </p>
+      <a href="#contact" class="btn btn-primary">
+        Schedule a Strategy Session
+      </a>
+    </div>
+  </div>
+</section>

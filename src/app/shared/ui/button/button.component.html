@@ -1,0 +1,16 @@
+<a 
+  *ngIf="href && !disabled" 
+  [href]="href"
+  [class]="buttonClasses"
+  [attr.aria-label]="ariaLabel">
+  <ng-content></ng-content>
+</a>
+
+<button 
+  *ngIf="!href"
+  [type]="type"
+  [disabled]="disabled"
+  [class]="buttonClasses"
+  [attr.aria-label]="ariaLabel">
+  <ng-content></ng-content>
+</button>

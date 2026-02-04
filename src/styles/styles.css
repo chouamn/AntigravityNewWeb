@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-sans text-neutral-800 bg-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-primary-900;
+  }
+}
+
+@layer components {
+  /* Button Styles */
+  .btn {
+    @apply inline-flex items-center justify-center px-8 py-4 font-sans font-semibold transition-all duration-300 rounded-sm;
+  }
+
+  .btn-primary {
+    @apply bg-accent-500 text-white hover:bg-accent-600 active:bg-accent-700 shadow-lg hover:shadow-xl;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-700 border-2 border-primary-700 hover:bg-primary-700 hover:text-white;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-primary-700 border-2 border-primary-300 hover:border-primary-700 hover:bg-primary-50;
+  }
+
+  /* Card Styles */
+  .card {
+    @apply bg-white rounded-sm border border-neutral-200 p-8 transition-all duration-300;
+  }
+
+  .card-hover {
+    @apply hover:shadow-xl hover:border-accent-300 hover:-translate-y-1;
+  }
+
+  .card-feature {
+    @apply bg-gradient-to-br from-white to-neutral-50 border-2 border-primary-100;
+  }
+
+  /* Section Containers */
+  .section {
+    @apply py-20 lg:py-30;
+  }
+
+  .section-lg {
+    @apply py-24 lg:py-32;
+
+  }
+
+  .container-custom {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  .container-wide {
+    @apply max-w-8xl mx-auto px-6 lg:px-12;
+  }
+
+  /* Grid Layouts */
+  .grid-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12;
+  }
+
+  .grid-3 {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10;
+  }
+
+  .grid-4 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8;
+  }
+
+  /* Typography Utilities */
+  .heading-xl {
+    @apply text-display-xl font-display text-primary-900 leading-tight;
+  }
+
+  .heading-lg {
+    @apply text-display-lg font-display text-primary-900 leading-tight;
+  }
+
+  .heading-md {
+    @apply text-display-md font-display text-primary-900;
+  }
+
+  .body-text {
+    @apply text-lg text-neutral-600 leading-relaxed;
+  }
+
+  .caption-text {
+    @apply text-sm text-neutral-500 uppercase tracking-wider font-semibold;
+  }
+
+  /* Background Patterns */
+  .bg-tech-grid {
+    background-image: 
+      linear-gradient(to right, rgba(0, 195, 230, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 195, 230, 0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-hero-gradient {
+    @apply bg-gradient-to-br from-primary-900 via-primary-800 to-primary-900;
+  }
+}
+
+@layer utilities {
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .animate-delay-400 {
+    animation-delay: 400ms;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-500 to-accent-600;
+  }
+}
